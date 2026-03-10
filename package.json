@@ -1,0 +1,46 @@
+{
+  "name": "mr-tracker",
+  "version": "2.0.0",
+  "description": "A web-based merge request tracking system with Firebase authentication and real-time collaboration",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "serve": "python -m http.server 8000",
+    "start": "python -m http.server 8000",
+    "deploy": "netlify deploy --prod",
+    "firebase-deploy": "firebase deploy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/mr-tracker.git"
+  },
+  "keywords": [
+    "merge-request",
+    "tracking",
+    "approval",
+    "workflow",
+    "collaboration",
+    "web-app",
+    "firebase",
+    "real-time",
+    "authentication"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/mr-tracker/issues"
+  },
+  "homepage": "https://github.com/yourusername/mr-tracker#readme",
+  "dependencies": {
+    "firebase": "^10.14.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "browserslist": [
+    "defaults",
+    "not IE 11",
+    "maintained node versions"
+  ]
+}

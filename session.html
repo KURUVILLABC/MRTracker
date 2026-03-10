@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR Tracker - Session</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <h1 id="sessionTitle">Session Title</h1>
+                <p id="sessionInfo">Created by: <span id="creatorName"></span></p>
+            </div>
+            <div class="header-center">
+                <button id="shareBtn" class="share-btn">Share</button>
+                <button id="requestsBtn" class="requests-btn">Access Requests <span id="requestCount">0</span></button>
+            </div>
+            <div class="header-right">
+                <div class="authorized-users-panel">
+                    <h3>👥 Authorized Users</h3>
+                    <div id="authorizedUsersList" class="authorized-users-list">
+                        <!-- Authorized users will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="session-area">
+                <div class="session-info-table">
+                    <table>
+                        <tbody>
+                            <tr class="session-creator-row">
+                                <td class="label">Created by:</td>
+                                <td id="sessionCreatorCell" class="creator-name"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="add-link-section">
+                    <button id="addNewLinkBtn" class="add-new-link-btn">+ Add Merge Request Link</button>
+                </div>
+
+                <div id="linksContainer" class="links-container">
+                    <!-- Multiple MR link tables will be generated here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="access-request-modal" id="accessRequestModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Request Access to Session</h3>
+                    <span class="close" id="closeAccessModal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <p>You need permission from the session creator to access this session.</p>
+                    <p><strong>Your account name will be used:</strong> <span id="displayUserName"></span></p>
+                    <p>Click below to send an access request to the session creator.</p>
+                </div>
+                <div class="modal-actions">
+                    <button id="sendAccessRequestBtn" class="submit-btn">Send Access Request</button>
+                    <button id="closeAccessModal2" class="revoke-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="requests-modal" id="requestsModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Access Requests</h3>
+                    <span class="close" id="closeRequestsModal">&times;</span>
+                </div>
+                <div id="requestsList" class="requests-list">
+                    <!-- Requests will be populated here -->
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="access-request-modal" id="accessRequestModal" style="display: none;">
+            <table>
+                <tbody>
+                    <tr class="session-creator-row">
+                        <td class="label">Created by:</td>
+                        <td id="sessionCreatorCell" class="creator-name"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="linksContainer" class="links-container">
+            <!-- Multiple MR link tables will be generated here -->
+        </div>
+        
+        <!-- Add Link Modal -->
+        <div class="add-link-modal" id="addLinkModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Merge Request Link</h3>
+                    <span class="close" id="closeAddLinkModal">&times;</span>
+                </div>
+                <form id="addLinkForm">
+                    <div class="form-group">
+                        <label for="newLinkUrl">Merge Request URL:</label>
+                        <input type="url" id="newLinkUrl" required placeholder="Enter merge request URL">
+                    </div>
+                    <button type="submit" class="submit-btn">Add Link</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="password-modal" id="passwordModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🔐 Session Access Required</h3>
+                    <p style="font-size: 0.9em; color: #666; margin: 10px 0;">
+                        Step 1: Enter the session password<br>
+                        Step 2: Wait for creator approval (if required)
+                    </p>
+                </div>
+                <form id="passwordForm">
+                    <div class="form-group">
+                        <label for="passwordInput">Session Password:</label>
+                        <input type="password" id="passwordInput" required placeholder="Enter session password">
+                    </div>
+                    <button type="submit" class="submit-btn">Verify Password & Request Access</button>
+                </form>
+                <div class="password-error" id="passwordError" style="display: none;">
+                    Incorrect password. Please try again.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="firebase-config.js"></script>
+    <script src="session.js?v=1.4"></script>
+</body>
+</html>

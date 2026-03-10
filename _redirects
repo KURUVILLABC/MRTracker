@@ -1,0 +1,8 @@
+# Netlify redirects file
+# Handle client-side routing
+
+# Redirect all non-file requests to index.html for single-page application behavior
+/*    /index.html   200
+
+# Handle 404 errors
+/404  /index.html   404
