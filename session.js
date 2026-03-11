@@ -5,11 +5,52 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(initializeSession, 1000);
 });
 
+// Function to play notification sound when new table is added
+function playNotificationChime() {
+    try {
+        // Create a simple chime using Web Audio API
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        // Create a pleasant chime sound (C-E-G chord progression)
+        oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+        oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+        oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+        
+        // Set volume envelope
+        gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+        gainNode.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + 0.05);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+        
+        oscillator.type = 'sine';
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.5);
+        
+        console.log('Notification chime played');
+    } catch (error) {
+        // Fallback - try to play system beep or simple alert
+        console.log('Audio context failed, using fallback notification');
+        try {
+            // Alternative: create audio element with data URI for a simple beep
+            const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLDKPKVsCz6AptGNqUIEHWKrC76KNCcDUF9rFN+B');
+            audio.volume = 0.3;
+            audio.play();
+        } catch (fallbackError) {
+            console.log('Audio notification not available');
+        }
+    }
+}
+
 let sessionData = null;
 let currentUser = '';
 let sessionId = '';
 let isCreator = false;
 let unsubscribeSession = null;
+let previousLinkCount = 0; // Track previous link count to detect new links from real-time updates
 
 // Global functions for onclick handlers - now properly accessible since script is not a module
 function approveLinkById(linkId) {
@@ -187,6 +228,8 @@ async function initializeSession() {
             sessionData.authorizedUsers.push(userKey);
             await updateSessionData();
         }
+        // Initialize link count for notification tracking
+        previousLinkCount = sessionData.links ? sessionData.links.length : 0;
         initializeSessionUI();
         setupRealTimeUpdates();
     } else {
@@ -199,7 +242,17 @@ async function initializeSession() {
 function setupRealTimeUpdates() {
     // Subscribe to real-time updates
     unsubscribeSession = window.FirebaseAPI.subscribeToSession(sessionId, (updatedData) => {
+        const currentLinkCount = sessionData.links ? sessionData.links.length : 0;
         sessionData = updatedData;
+        const newLinkCount = sessionData.links ? sessionData.links.length : 0;
+        
+        // Check if new links were added by other users
+        if (newLinkCount > previousLinkCount && previousLinkCount > 0) {
+            console.log(`New link detected via real-time update: ${newLinkCount} vs ${previousLinkCount}`);
+            playNotificationChime(); // Play chime for links added by other users
+        }
+        
+        previousLinkCount = newLinkCount;
         updateUI();
     });
 }
@@ -236,6 +289,8 @@ async function handleUserAccess() {
             sessionData.authorizedUsers.push(userKey);
             await updateSessionData();
         }
+        // Initialize link count for notification tracking
+        previousLinkCount = sessionData.links ? sessionData.links.length : 0;
         initializeSessionUI();
         setupRealTimeUpdates();
         return;
@@ -332,6 +387,8 @@ function showPasswordModal() {
                 }
                 
                 modal.style.display = 'none';
+                // Initialize link count for notification tracking
+                previousLinkCount = sessionData.links ? sessionData.links.length : 0;
                 initializeSessionUI();
                 setupRealTimeUpdates();
                 showNotification('Access granted!');
@@ -353,6 +410,8 @@ function showPasswordModal() {
                         sessionData.authorizedUsers.push(userName);
                         await updateSessionData();
                     }
+                    // Initialize link count for notification tracking
+                    previousLinkCount = sessionData.links ? sessionData.links.length : 0;
                     initializeSessionUI();
                     setupRealTimeUpdates();
                     showNotification('Access granted!');
@@ -946,6 +1005,7 @@ async function addNewLink() {
     
     await updateSessionData();
     showNotification('Merge request link added successfully');
+    playNotificationChime(); // Play chime sound for new table added
     hideAddLinkModal();
     updateLinksDisplay();
 }
