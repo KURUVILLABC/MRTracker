@@ -33,7 +33,7 @@
   },
   "homepage": "https://github.com/yourusername/mr-tracker#readme",
   "dependencies": {
-    "firebase": "^10.14.1"
+    "firebase": "^12.18.0"
   },
   "engines": {
     "node": ">=16.0.0"
